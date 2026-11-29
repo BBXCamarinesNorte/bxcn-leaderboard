@@ -2482,8 +2482,7 @@
             const SUPABASE_TABLE = 'players';
             const DRAFT_TABLE = 'players_draft';
             let supabaseSession = null;
-            // Change this PIN before using in production. Client-side HTML PIN is only a convenience lock, not secure authentication.
-            const ADMIN_PIN = '2468';
+            const SUPABASE_ADMIN_UID = '600ea8ec-e77f-4c49-bcb1-601a9ded7759';
             let currentPhoto = '';
             const statIds = ['games', 'spin', 'burst', 'over', 'extreme'];
             let savedStatsBaseline = {
@@ -3128,30 +3127,54 @@
                     prompt('Copy this viewer link:', url)
                 }
             }
-            function adminLogin() {
-                let pin = prompt('Enter Admin PIN:');
-                if (pin === ADMIN_PIN) {
+            async function adminLogin() {
+                const email = prompt('Supabase Admin Email:');
+                if (!email) return;
+                const password = prompt('Supabase Admin Password:');
+                if (!password) return;
+                try {
+                    const authRes = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+                        method: 'POST',
+                        headers: {
+                            apikey: SUPABASE_KEY,
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ email: email.trim(), password })
+                    });
+                    if (!authRes.ok) {
+                        const detail = await authRes.text();
+                        throw new Error('Supabase login failed. Check your account credentials. ' + detail);
+                    }
+                    const authData = await authRes.json();
+                    if (!authData.user || authData.user.id !== SUPABASE_ADMIN_UID) {
+                        supabaseSession = null;
+                        const actualUid = authData.user ? authData.user.id : '(no user UID returned)';
+                        alert('Access denied. This Supabase account is not authorized for BXCN Admin.');
+                        return;
+                    }
+                    supabaseSession = authData;
+                    supabaseSession.expires_at = supabaseSession.expires_at || (Date.now() / 1000 + (supabaseSession.expires_in || 3600));
                     const stored = JSON.parse(localStorage.getItem(STORAGE) || '[]');
                     if (publicDataLoaded && Array.isArray(publicPlayers) && publicPlayers.length) {
-                        players = publicPlayers.map(p => ({
-                            ...p
-                        }));
+                        players = publicPlayers.map(p => ({ ...p }));
                     } else {
                         players = stored;
                     }
                     localPlayers = [...players];
                     isAdmin = true;
                     try {
-                        sessionStorage.setItem(ADMIN_SESSION_KEY, '1')
+                        sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
                     } catch (err) {
-                        console.warn('Could not persist Admin Mode for this browser tab.', err)
+                        console.warn('Could not persist Admin Mode for this browser tab.', err);
                     }
                     render();
                     applyMode();
                     loadDraftOnline().then(loaded => { if (loaded) alert('Saved unpublished draft loaded from Supabase. Public data remains unchanged until Sync & Publish.'); });
-                    alert('Admin mode enabled. It will stay enabled in this browser tab until you log out or close the tab.')
-                } else if (pin !== null)
-                    alert('Incorrect PIN.')
+                    alert('Admin mode enabled. It will stay enabled in this browser tab until you log out or close the tab.');
+                } catch (err) {
+                    console.error('Supabase Admin login error:', err);
+                    alert(err.message || 'Supabase Admin login failed.');
+                }
             }
             function adminLogout() {
                 isAdmin = false;
