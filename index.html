@@ -12,7 +12,7 @@ button{cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:10p
 .leaderboards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.board{background:linear-gradient(160deg,#171d28,#10141c);border:1px solid var(--line);border-radius:14px;overflow:hidden}.boardhead{padding:13px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}.boardhead .symbol{font-size:22px}.boardhead h3{margin:0;font-size:16px}.boardhead small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px;margin-top:3px}.spin .boardhead{color:var(--gold)}.burst .boardhead{color:var(--red)}.over .boardhead{color:var(--cyan)}.extreme .boardhead{color:var(--violet)}
 table{width:100%;border-collapse:collapse}th,td{padding:9px 8px;text-align:left;border-bottom:1px solid #252e3b;font-size:12px}th{color:var(--muted);font-size:10px;letter-spacing:.8px;text-transform:uppercase}.rank{font-weight:900;font-size:13px}.rank1{color:var(--gold)}.count{font-weight:900;font-size:15px}.empty{text-align:center;color:var(--muted);padding:22px}
 .recordsTools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 12px}.recordsTools input{flex:1 1 240px;max-width:420px;min-width:180px}.recordsTools select{flex:0 1 240px;max-width:360px;min-width:180px;padding:8px;background:#0b0e14;color:#f5d27b;border:1px solid #6d4d20;border-radius:8px}@media(max-width:600px){.recordsTools{gap:8px}.recordsTools input,.recordsTools select{flex:1 1 100%;max-width:none;min-width:0;width:100%}}
-.manage{margin-top:14px}.tablewrap{overflow-x:auto}.manage table{min-width:830px}.manage input{min-width:65px;padding:6px}.manage td:first-child input{min-width:130px}.total{color:var(--green);font-weight:900}.footer{color:var(--muted);font-size:11px;margin-top:14px}
+.manage{margin-top:14px}.tablewrap{overflow-x:auto}.manage table{min-width:920px}.manage input{min-width:65px;padding:6px}.manage td:first-child input{min-width:170px}.manage td:first-child .recordPlayerCell{display:flex;align-items:center;gap:8px;min-width:390px}.manage td:first-child .recordPlayerCell input{flex:1 1 auto;width:100%;min-width:170px;max-width:310px;box-sizing:border-box}.recordActions{display:flex;align-items:center;gap:5px;flex:0 0 auto;white-space:nowrap}.recordActions button{margin:0;padding:7px 10px;font-size:11px;white-space:nowrap;overflow-wrap:normal;word-break:normal}.total{color:var(--green);font-weight:900}.footer{color:var(--muted);font-size:11px;margin-top:14px}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0}.mode{display:flex;gap:8px;align-items:center}.modepill{border:1px solid var(--line);border-radius:99px;padding:7px 11px;color:var(--muted);font-size:12px}.modepill.active{border-color:var(--gold);color:var(--gold)}
 .viewerNote{display:none;background:#11202a;border:1px solid #27546b;border-radius:10px;padding:10px 13px;color:#b8eaff;margin:12px 0;font-size:13px}.adminNote{color:var(--muted);font-size:12px}
 .adminOnly.viewerHidden{display:none!important}
@@ -112,15 +112,15 @@ img{max-width:100%}
 <div class="board extreme"><div class="boardhead"><div class="symbol">⚡</div><div><h3>EXTREME LORD</h3><small>EXTREME FINISH • TOP 10</small></div></div><div class="boardlayout"><div class="boardtable"><table><thead><tr><th>Rank</th><th>Player Name</th><th>Total Games</th><th>Total Extreme Finish</th></tr></thead><tbody id="extremeBoard"></tbody></table><button class="showAllBtn" id="showAllExtreme" onclick="toggleShowAll('extreme')">SHOW ALL</button></div><aside class="topPlayer" id="top3Extreme"></aside></div></div>
 </section>
 
-<section class="panel manage adminOnly" id="recordsPanel"><h2>📋 Admin — All Player Records</h2><div id="inputPanelHome"></div><div class="recordsTools"><input id="recordsSearch" type="search" placeholder="🔎 Search player name / IGN..." oninput="render()"><select id="recordsSort" onchange="render()"><option value="nameAsc">Sort: Name A–Z</option><option value="nameDesc">Name Z–A</option><option value="totalDesc">Total Instances — High to Low</option><option value="totalAsc">Total Instances — Low to High</option><option value="gamesDesc">Games — High to Low</option><option value="spinDesc">Spin — High to Low</option><option value="burstDesc">Burst — High to Low</option><option value="overDesc">Over — High to Low</option><option value="extremeDesc">Extreme — High to Low</option></select></div><div class="tablewrap"><table><thead><tr><th>Player</th><th>Games</th><th>Spin</th><th>Burst</th><th>Over</th><th>Extreme</th><th>Total Instances</th><th>Actions</th></tr></thead><tbody id="records"></tbody></table></div></section>
+<section class="panel manage adminOnly" id="recordsPanel"><h2>📋 Admin — All Player Records</h2><div id="inputPanelHome"></div><div class="recordsTools"><input id="recordsSearch" type="search" placeholder="🔎 Search player name / IGN..." oninput="render()"><select id="recordsSort" onchange="render()"><option value="nameAsc">Sort: Name A–Z</option><option value="nameDesc">Name Z–A</option><option value="totalDesc">Total Instances — High to Low</option><option value="totalAsc">Total Instances — Low to High</option><option value="gamesDesc">Games — High to Low</option><option value="spinDesc">Spin — High to Low</option><option value="burstDesc">Burst — High to Low</option><option value="overDesc">Over — High to Low</option><option value="extremeDesc">Extreme — High to Low</option></select></div><div class="tablewrap"><table><thead><tr><th>Player</th><th>Games</th><th>Spin</th><th>Burst</th><th>Over</th><th>Extreme</th><th>Total Instances</th></tr></thead><tbody id="records"></tbody></table></div></section>
 </div>
 <section class="panel" id="champWarsView"><h2 class="champTitle">🏆 CHAMP WARS — SEASON 4</h2><div class="champSubtitle">TOP 16 CHAMPIONS</div><div class="champGrid" id="champGrid"></div><section class="panel champAdmin adminOnly" id="champAdminPanel"><h3>⚙️ Admin — Manage Champ Wars Slots</h3><div class="champSlotControls" id="champSlotControls"></div><p class="hint">Assign a player from the existing BXCN database to each slot. Champion slots are saved separately from finish leaderboard stats.</p><div class="btnrow"><button class="gold" onclick="saveChampions()">💾 Save Champ Wars</button><button onclick="resetChampions()">Reset Slots</button></div></section></section>
 <section class="panel" id="hallOfFameView"><h2 class="champTitle">🏅 HALL OF FAME</h2><div class="champSubtitle">BXCN CHAMPIONS & SEASON HISTORY</div><div class="hofSubtabs"><button class="hofSubtab active" id="hofGrandBtn" onclick="setHallOfFameSubtab('grand')">🏆 GRAND TOURNAMENT CHAMPIONS</button><button class="hofSubtab" id="hofKingBtn" onclick="setHallOfFameSubtab('king')">👑 KING OF CHAMPS</button><button class="hofSubtab" id="hofRankBtn" onclick="setHallOfFameSubtab('ranked')">📊 RANKED GAME TOP PLAYERS</button></div><div id="hofViewer"></div><section class="panel adminOnly hofAdmin" id="hofAdminPanel"><h3>⚙️ Admin — Manage Hall of Fame</h3><p class="hint">Enter the winner/player IGN manually, upload a photo, or remove the photo for each category. Records are synced with the leaderboard cloud data.</p><div id="hofAdminGrid" class="hofAdminGrid"></div><div class="btnrow"><button class="gold" onclick="saveHallOfFame()">💾 Save Hall of Fame</button><button onclick="resetHallOfFame()">Reset Hall of Fame</button></div></section></section>
 <section class="panel" id="galleryView"><h2 class="champTitle">🖼️ BXCN GALLERY</h2><div class="champSubtitle">COMMUNITY PHOTOS & EVENT MEMORIES</div><section class="panel adminOnly" id="galleryAdminPanel"><h3>📤 Admin — Bulk Upload Photos</h3><p class="hint">Select multiple photos at once. Images are resized and compressed before saving. After uploading, use Sync Online to publish them for viewers.</p><input type="file" id="galleryBulkInput" accept="image/*" multiple onchange="bulkGalleryUpload(event)"><div class="hint" id="galleryUploadStatus"></div></section><div id="galleryGrid" class="galleryGrid"></div><div id="galleryLightbox" style="display:none" onclick="closeGalleryLightbox()"></div></section>
-<div class="footer">Viewer mode is read-only. Public viewers load shared Supabase data when available. Admin records remain saved in this browser. Admin tools and edits require Admin Mode. Backup regularly.</div>
+<div class="footer">Viewer mode is read-only. Public viewers load shared Supabase data when available. Player records are shared through Supabase when saved online. Other admin changes should still be synced using Sync Online. Admin tools and edits require Admin Mode. Backup regularly.</div>
 </div>
 <script>
-const STORAGE='bxcn_finish_leaderboard_v2';let localPlayers=JSON.parse(localStorage.getItem(STORAGE)||'[]');let players=[...localPlayers];let editing=null;let isAdmin=false;let publicDataLoaded=false;let publicPlayers=[];
+const STORAGE='bxcn_finish_leaderboard_v2';const ADMIN_SESSION_KEY='bxcn_admin_mode_session';let localPlayers=JSON.parse(localStorage.getItem(STORAGE)||'[]');let players=[...localPlayers];let editing=null;let isAdmin=(()=>{try{return sessionStorage.getItem(ADMIN_SESSION_KEY)==='1'}catch(err){return false}})();let publicDataLoaded=false;let publicPlayers=[];
 const SUPABASE_URL='https://bjicgrlfucpcmwdppjuu.supabase.co';const SUPABASE_KEY='sb_publishable_Z03VkuA0oCzPW9m_YrasBA_N-3zZaoP';const SUPABASE_TABLE='players';let supabaseSession=null;
 // Change this PIN before using in production. Client-side HTML PIN is only a convenience lock, not secure authentication.
 const ADMIN_PIN='2468';let currentPhoto='';
@@ -204,8 +204,8 @@ function refreshTotal(){let vals=statIds.slice(1).map(id=>Math.max(0,parseInt(do
 statIds.slice(1).forEach(id=>document.getElementById(id).addEventListener('input',refreshTotal));
 function save(){localStorage.setItem(STORAGE,JSON.stringify(players));render()}
 function shareViewerLink(){if(location.protocol==='file:'){alert('This leaderboard is currently opened as a local HTML file. To share a public viewer link, it must first be hosted online (for example, GitHub Pages). Once hosted, this button will copy/share the public URL.');return}const url=location.href; if(navigator.share){navigator.share({title:'BEYBLADE X CAMARINES NORTE LEADERBOARD',text:'View the BXCN Finish Leaderboard',url}).catch(()=>{})}else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(()=>alert('Viewer link copied! Share it with everyone.')).catch(()=>alert('Could not copy link automatically. Copy this URL: '+url))}else{prompt('Copy this viewer link:',url)}}
-function adminLogin(){let pin=prompt('Enter Admin PIN:');if(pin===ADMIN_PIN){const stored=JSON.parse(localStorage.getItem(STORAGE)||'[]');if(publicDataLoaded&&Array.isArray(publicPlayers)&&publicPlayers.length){players=publicPlayers.map(p=>({...p}));}else{players=stored; }localPlayers=[...players];isAdmin=true;render();applyMode();alert('Admin mode enabled.')}else if(pin!==null)alert('Incorrect PIN.')}
-function adminLogout(){isAdmin=false;editing=null;clearForm();if(publicDataLoaded)players=[...publicPlayers];else players=JSON.parse(localStorage.getItem(STORAGE)||'[]');render();applyMode()}
+function adminLogin(){let pin=prompt('Enter Admin PIN:');if(pin===ADMIN_PIN){const stored=JSON.parse(localStorage.getItem(STORAGE)||'[]');if(publicDataLoaded&&Array.isArray(publicPlayers)&&publicPlayers.length){players=publicPlayers.map(p=>({...p}));}else{players=stored; }localPlayers=[...players];isAdmin=true;try{sessionStorage.setItem(ADMIN_SESSION_KEY,'1')}catch(err){console.warn('Could not persist Admin Mode for this browser tab.',err)}render();applyMode();alert('Admin mode enabled. It will stay enabled in this browser tab until you log out or close the tab.')}else if(pin!==null)alert('Incorrect PIN.')}
+function adminLogout(){isAdmin=false;try{sessionStorage.removeItem(ADMIN_SESSION_KEY)}catch(err){console.warn('Could not clear Admin Mode session state.',err)}supabaseSession=null;editing=null;clearForm();if(publicDataLoaded)players=[...publicPlayers];else players=JSON.parse(localStorage.getItem(STORAGE)||'[]');render();applyMode()}
 function applyMode(){document.querySelectorAll('.adminOnly').forEach(el=>el.classList.toggle('viewerHidden',!isAdmin));renderChampions();if(activeSiteTab==='gallery')renderGallery();document.getElementById('loginBtn').style.display=isAdmin?'none':'inline-block';document.getElementById('logoutBtn').style.display=isAdmin?'inline-block':'none';document.getElementById('viewerPill').classList.toggle('active',!isAdmin);document.getElementById('adminPill').classList.toggle('active',isAdmin);const modeToolbar=document.getElementById('adminModeToolbar');if(modeToolbar)modeToolbar.style.display=isAdmin?'flex':'none';}
 function handlePhoto(e){if(!isAdmin)return;const f=e.target.files?.[0];if(!f)return;if(!f.type.startsWith('image/')){alert('Please choose an image file.');return}const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const max=360,scale=Math.min(1,max/Math.max(img.width,img.height));const canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);currentPhoto=canvas.toDataURL('image/jpeg',0.72);const preview=document.getElementById('photoPreview');preview.src=currentPhoto;preview.style.display='block';document.getElementById('photoStatus').textContent='Photo ready to save.'};img.src=reader.result};reader.readAsDataURL(f)}
 function clearPhoto(){currentPhoto='';const preview=document.getElementById('photoPreview');preview.src='';preview.style.display='none';document.getElementById('photoUpload').value='';document.getElementById('photoStatus').textContent='Optional — upload a player photo to show on their profile card.'}
@@ -239,7 +239,7 @@ function clearFormFieldsOnly(){
   clearPhoto();
   refreshTotal();
 }
-function savePlayer(){
+async function savePlayer(){
   if(!isAdmin){alert('Admin access required.');return}
   let name=document.getElementById('name').value.trim();
   if(!name){alert('Please enter a player name.');return}
@@ -251,7 +251,20 @@ function savePlayer(){
   save();
   // Keep the editor open after save so the read-only review shows the newly saved data.
   edit(index);
-  alert('Player stats saved. Previous-data review has been updated to the new saved stats.');
+
+  // A player save is also persisted to Supabase so the record is shared across browsers.
+  // The local save remains intact if the administrator cancels login or the cloud write fails.
+  try{
+    const savedOnline=await savePlayerRecordOnline(p);
+    if(savedOnline){
+      alert('Player saved locally and successfully added/updated in the shared BXCN database. Other browsers will see this player when they refresh.');
+    }else{
+      alert('Player saved in this browser only. Supabase login was cancelled, so this player is NOT yet in the shared database. Use Sync Online or save again and complete the Supabase login.');
+    }
+  }catch(err){
+    console.error('BXCN player database save failed:',err);
+    alert('Player saved in this browser, but the shared database save failed. The player will not appear in other browsers until the online save succeeds. Details: '+err.message);
+  }
 }
 function clearForm(){
   const nameField=document.getElementById('name');
@@ -324,26 +337,28 @@ function render(){
 
   document.getElementById('records').innerHTML=getFilteredRecordIndexes().map(({p,index:i})=>`
     <tr>
-      <td><input value="${escapeHTML(p.name)}" onchange="renamePlayer(${i},this.value)"></td>
+      <td><div class="recordPlayerCell">
+        <input value="${escapeHTML(p.name)}" onchange="renamePlayer(${i},this.value)">
+        <div class="recordActions">
+          <button onclick="edit(${i})">Edit</button>
+          <button class="red" onclick="removePlayer(${i})">Delete</button>
+        </div>
+      </div></td>
       <td>${p.games||0}</td>
       <td>${p.spin||0}</td>
       <td>${p.burst||0}</td>
       <td>${p.over||0}</td>
       <td>${p.extreme||0}</td>
       <td class="total">${total(p)}</td>
-      <td>
-        <button onclick="edit(${i})">Edit</button>
-        <button class="red" onclick="removePlayer(${i})">Delete</button>
-      </td>
     </tr>
     ${editing===i?`
     <tr class="inlineEditorRow">
-      <td colspan="8">
+      <td colspan="7">
         <div id="inlineEditorHost"></div>
       </td>
     </tr>
     `:''}
-  `).join('')+(editing==='new'?`<tr class="inlineEditorRow"><td colspan="8"><div id="inlineEditorHost"></div></td></tr>`:'')||'<tr><td colspan="8" class="empty">No players added.</td></tr>';
+  `).join('')+(editing==='new'?`<tr class="inlineEditorRow"><td colspan="7"><div id="inlineEditorHost"></div></td></tr>`:'')||'<tr><td colspan="7" class="empty">No players added.</td></tr>';
 
   // Reattach the same input-panel node to the newly-created inline host.
   // If filtering hides the edited player's row, the form safely stays at home.
@@ -360,13 +375,114 @@ function render(){
  function exportPublicData(){if(!isAdmin)return;const payload={version:1,updated:new Date().toISOString(),players:players.map(p=>({name:p.name,photo:p.photo||'',games:+p.games||0,spin:+p.spin||0,burst:+p.burst||0,over:+p.over||0,extreme:+p.extreme||0})),champions:champions.map(c=>({name:c.name||'',photo:c.photo||''})),hallOfFame,communityEvents,gallery:galleryPhotos};downloadJSON(payload,'players.json');alert('Public data exported. Upload players.json to the root of your GitHub repository and commit the changes to publish the standings.')}
  function downloadJSON(data,filename){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
  async function loadPublishedData(){if(isAdmin||location.protocol==='file:')return;try{const res=await fetch('./players.json',{cache:'no-store'});if(!res.ok)throw new Error('not published yet');const data=await res.json();const arr=Array.isArray(data)?data:data.players;if(data.champions){champions=data.champions;publicChampions=data.champions;localStorage.setItem(CHAMP_STORAGE,JSON.stringify(champions));}if(Array.isArray(data.hallOfFame)){hallOfFame=data.hallOfFame;localStorage.setItem(HOF_STORAGE,JSON.stringify(hallOfFame));}if(Array.isArray(data.gallery)){galleryPhotos=data.gallery;localStorage.setItem(GALLERY_STORAGE,JSON.stringify(galleryPhotos));if(activeSiteTab==='gallery')renderGallery();}if(!Array.isArray(arr))throw new Error('invalid data');publicPlayers=arr.map(p=>({name:String(p.name||'Unknown'),photo:p.photo||'',games:+p.games||0,spin:+p.spin||0,burst:+p.burst||0,over:+p.over||0,extreme:+p.extreme||0}));players=[...publicPlayers];publicDataLoaded=true;render()}catch(err){console.info('BXCN published players.json not available; showing local fallback.',err)}}
- async function getOnlinePlayers(){if(SUPABASE_KEY.includes('PASTE_YOUR'))return null;const res=await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?id=eq.1&select=data`,{headers:{apikey:SUPABASE_KEY}});if(!res.ok)throw new Error('Online read failed: '+res.status);const rows=await res.json();if(!rows.length||!rows[0].data)return null;return rows[0].data}
+ async function getOnlinePlayers(){if(SUPABASE_KEY.includes('PASTE_YOUR'))return null;const res=await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?id=eq.1&select=data`,{headers:{apikey:SUPABASE_KEY},cache:'no-store'});if(!res.ok)throw new Error('Online read failed: '+res.status);const rows=await res.json();if(!rows.length||!rows[0].data)return null;return rows[0].data}
+
+ async function ensureSupabaseAdminSession(){
+  if(SUPABASE_KEY.includes('PASTE_YOUR'))throw new Error('Supabase publishable key is not configured.');
+  if(supabaseSession?.access_token){
+    const expiry=Number(supabaseSession.expires_at)||0;
+    if(!expiry||expiry*1000>Date.now()+60000)return supabaseSession;
+    if(supabaseSession.refresh_token){
+      const refreshRes=await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=refresh_token`,{
+        method:'POST',headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json'},
+        body:JSON.stringify({refresh_token:supabaseSession.refresh_token})
+      });
+      if(refreshRes.ok){
+        supabaseSession=await refreshRes.json();
+        supabaseSession.expires_at=supabaseSession.expires_at||(Date.now()/1000+(supabaseSession.expires_in||3600));
+        return supabaseSession;
+      }
+      supabaseSession=null;
+    }
+  }
+  const email=prompt('Supabase admin email:');
+  if(!email)return null;
+  const password=prompt('Supabase admin password:');
+  if(!password)return null;
+  const authRes=await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`,{
+    method:'POST',headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json'},
+    body:JSON.stringify({email,password})
+  });
+  if(!authRes.ok){const detail=await authRes.text();throw new Error('Supabase login failed. Check the email/password and database permissions. '+detail);}
+  supabaseSession=await authRes.json();
+  supabaseSession.expires_at=supabaseSession.expires_at||(Date.now()/1000+(supabaseSession.expires_in||3600));
+  return supabaseSession;
+ }
+
+ async function savePlayerRecordOnline(player){
+  const session=await ensureSupabaseAdminSession();
+  if(!session)return false;
+  // Read the latest shared payload first. This prevents one browser from replacing
+  // the full database payload with an outdated local copy when adding one player.
+  const latest=await getOnlinePlayers();
+  if(!latest||!Array.isArray(latest.players)){
+    throw new Error('The shared Supabase players row (id = 1) or its data.players list was not found. Check the existing players table row before saving.');
+  }
+  const cloudPlayers=latest.players.map(p=>({
+    name:String(p.name||'Unknown'),photo:p.photo||'',games:+p.games||0,
+    spin:+p.spin||0,burst:+p.burst||0,over:+p.over||0,extreme:+p.extreme||0
+  }));
+  const key=String(player.name||'').trim().toLowerCase();
+  if(!key)throw new Error('Player name is blank.');
+  const index=cloudPlayers.findIndex(p=>String(p.name||'').trim().toLowerCase()===key);
+  const record={name:String(player.name).trim(),photo:player.photo||'',games:+player.games||0,spin:+player.spin||0,burst:+player.burst||0,over:+player.over||0,extreme:+player.extreme||0};
+  if(index>=0){if(!record.photo)record.photo=cloudPlayers[index].photo||'';cloudPlayers[index]=record;}
+  else cloudPlayers.push(record);
+
+  const nextPayload={...latest,version:latest.version||1,updated:new Date().toISOString(),players:cloudPlayers};
+  const res=await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?id=eq.1`,{
+    method:'PATCH',
+    headers:{apikey:SUPABASE_KEY,Authorization:`Bearer ${session.access_token}`,'Content-Type':'application/json',Prefer:'return=representation'},
+    body:JSON.stringify({data:nextPayload})
+  });
+  if(!res.ok){const detail=await res.text();throw new Error('Supabase rejected the player save ('+res.status+'). Check the authenticated UPDATE policy on the players table. '+detail);}
+  const updatedRows=await res.json();
+  if(!Array.isArray(updatedRows)||updatedRows.length===0){
+    throw new Error('No database row was updated. Confirm that the players table contains the expected row with id = 1 and that this account has UPDATE permission.');
+  }
+  publicPlayers=cloudPlayers.map(p=>({...p}));
+  publicDataLoaded=true;
+  return true;
+ }
 
  async function loadOnlineData(){
-  if(isAdmin||location.protocol==='file:')return;
+  if(location.protocol==='file:')return;
   try{
     const payload=await getOnlinePlayers();
     if(!payload)return;
+
+    // Supabase is the latest synced source for player stats. GitHub players.json
+    // remains the fallback when no online player payload is available.
+    if(Array.isArray(payload.players)){
+      publicPlayers=payload.players.map(p=>({
+        name:String(p.name||'Unknown'),
+        photo:p.photo||'',
+        games:+p.games||0,
+        spin:+p.spin||0,
+        burst:+p.burst||0,
+        over:+p.over||0,
+        extreme:+p.extreme||0
+      }));
+      publicDataLoaded=true;
+      if(isAdmin){
+        // Cloud data is the shared source of truth for records already saved online.
+        // Keep local-only names that are not in the cloud yet, so pending local work
+        // is not silently discarded, but prefer the cloud version for matching names.
+        const cloudByName=new Map(publicPlayers.map(p=>[String(p.name||'').trim().toLowerCase(),p]));
+        const localNames=new Set(players.map(p=>String(p.name||'').trim().toLowerCase()));
+        // Preserve the current local row order (and therefore any open editor index),
+        // while replacing matching records with their latest cloud values.
+        const refreshedLocal=players.map(p=>({...((cloudByName.get(String(p.name||'').trim().toLowerCase()))||p)}));
+        const cloudOnly=publicPlayers.filter(p=>!localNames.has(String(p.name||'').trim().toLowerCase()));
+        players=[...refreshedLocal,...cloudOnly.map(p=>({...p}))];
+        localStorage.setItem(STORAGE,JSON.stringify(players));
+        render();
+      }else{
+        players=publicPlayers.map(p=>({...p}));
+        render();
+      }
+    }
+
     publicChampions=payload.champions||publicChampions;
     if(Array.isArray(publicChampions))champions=publicChampions;
     if(Array.isArray(payload.communityEvents)){
@@ -383,12 +499,57 @@ function render(){
       localStorage.setItem(GALLERY_STORAGE,JSON.stringify(galleryPhotos));
       if(activeSiteTab==='gallery')renderGallery();
     }
-    // Player stats are authoritative from players.json. Online payload must not overwrite them.
   }catch(err){
     console.warn('Supabase data not loaded; preserving published players.json data.',err);
   }
 }
- async function syncOnline(){if(!isAdmin){alert('Admin access required.');return}if(SUPABASE_KEY.includes('PASTE_YOUR')){alert('Supabase publishable key has not been configured in this HTML file yet.');return}try{if(!supabaseSession){const email=prompt('Supabase admin email:');if(!email)return;const password=prompt('Supabase admin password:');if(!password)return;const authRes=await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`,{method:'POST',headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({email,password})});if(!authRes.ok){alert('Login failed. Please check your email/password.');return}supabaseSession=await authRes.json()}const payload={version:1,updated:new Date().toISOString(),players:players.map(p=>({name:p.name,photo:p.photo||'',games:+p.games||0,spin:+p.spin||0,burst:+p.burst||0,over:+p.over||0,extreme:+p.extreme||0})),champions:champions.map(c=>({name:c.name||'',photo:c.photo||''})),hallOfFame,communityEvents,gallery:galleryPhotos};const res=await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?id=eq.1`,{method:'PATCH',headers:{apikey:SUPABASE_KEY,Authorization:`Bearer ${supabaseSession.access_token}`,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({data:payload})});if(!res.ok){const detail=await res.text();alert('Online sync failed ('+res.status+'). Check the Supabase UPDATE policy. '+detail);return}publicPlayers=players.map(p=>({...p}));publicChampions=champions.map(c=>({...c}));publicDataLoaded=true;localStorage.setItem(CHAMP_STORAGE,JSON.stringify(champions));alert('Successfully synced to Supabase! Viewers can refresh to see the latest data.')}catch(err){alert('Sync error: '+err.message)}}
+ async function syncOnline(){
+  if(!isAdmin){alert('Admin access required.');return;}
+  if(SUPABASE_KEY.includes('PASTE_YOUR')){alert('Supabase publishable key has not been configured in this HTML file yet.');return;}
+  try{
+    const session=await ensureSupabaseAdminSession();
+    if(!session)return;
+
+    const payload={
+      version:1,
+      updated:new Date().toISOString(),
+      players:players.map(p=>({name:p.name,photo:p.photo||'',games:+p.games||0,spin:+p.spin||0,burst:+p.burst||0,over:+p.over||0,extreme:+p.extreme||0})),
+      champions:champions.map(c=>({name:c.name||'',photo:c.photo||''})),
+      hallOfFame,
+      communityEvents,
+      gallery:galleryPhotos
+    };
+
+    const res=await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?id=eq.1`,{
+      method:'PATCH',
+      headers:{
+        apikey:SUPABASE_KEY,
+        Authorization:`Bearer ${session.access_token}`,
+        'Content-Type':'application/json',
+        Prefer:'return=representation'
+      },
+      body:JSON.stringify({data:payload})
+    });
+    if(!res.ok){
+      const detail=await res.text();
+      alert('Online sync failed ('+res.status+'). Check the Supabase UPDATE policy. '+detail);
+      return;
+    }
+    const updatedRows=await res.json();
+    if(!Array.isArray(updatedRows)||updatedRows.length===0){
+      alert('Sync did not update any Supabase record. The expected players row (id = 1) was not found or is not writable by this account. Check the Supabase row and UPDATE policy.');
+      return;
+    }
+
+    publicPlayers=players.map(p=>({...p}));
+    publicChampions=champions.map(c=>({...c}));
+    publicDataLoaded=true;
+    localStorage.setItem(CHAMP_STORAGE,JSON.stringify(champions));
+    alert(`Successfully synced ${players.length} player records to Supabase. Public visitors will load these latest stats when they refresh.`);
+  }catch(err){
+    alert('Sync error: '+err.message);
+  }
+}
  function importJSON(e){if(!isAdmin)return;let f=e.target.files[0];if(!f)return;let reader=new FileReader();reader.onload=()=>{try{let imported=JSON.parse(reader.result);let list=Array.isArray(imported)?imported:imported.players;if(!Array.isArray(list))throw Error();players=list.map(p=>({name:String(p.name||'Unknown'),photo:p.photo||'',games:+p.games||0,spin:+p.spin||0,burst:+p.burst||0,over:+p.over||0,extreme:+p.extreme||0}));save();alert('Backup imported successfully.')}catch(err){alert('Invalid backup file.')}e.target.value=''};reader.readAsText(f)}
  function bulkImport(e){
   if(!isAdmin){alert('Admin access required.');e.target.value='';return}
@@ -502,6 +663,6 @@ const fitObserver=new MutationObserver(()=>requestAnimationFrame(autoFitSiteText
 fitObserver.observe(document.body,{childList:true,subtree:true,characterData:true});
 window.addEventListener('resize',autoFitSiteText);
 
- render();refreshTotal();applyMode();showSiteTab('events');loadPublishedData();loadOnlineData();
+ render();refreshTotal();applyMode();showSiteTab('events');loadPublishedData().then(()=>loadOnlineData());
  setTimeout(autoFitSiteText,100);
 </script></body></html>
