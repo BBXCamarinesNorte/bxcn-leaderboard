@@ -3760,9 +3760,9 @@
                     if (!session) return;
                     const draftPayload = buildCurrentPayload();
                     draftPayload.savedAt = new Date().toISOString();
-                    const res = await fetch(`${SUPABASE_URL}/rest/v1/${DRAFT_TABLE}?on_conflict=id`, {
+                    const res = await fetch(`${SUPABASE_URL}/rest/v1/${DRAFT_TABLE}`, {
                         method: 'POST',
-                        headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${session.access_token}`, 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=representation' },
+                        headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${session.access_token}`, 'Content-Type': 'application/json', Prefer: 'return=representation' },
                         body: JSON.stringify({ id: 1, data: draftPayload, updated_at: draftPayload.savedAt })
                     });
                     if (!res.ok) throw new Error('Draft save failed (' + res.status + '): ' + await res.text());
