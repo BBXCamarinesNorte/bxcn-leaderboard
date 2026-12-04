@@ -253,9 +253,15 @@
 
             .leaderboards {
                 display: grid;
-                grid-template-columns: 1fr 1fr;
-                gap: 12px
+                grid-template-columns: minmax(0, 1fr);
+                gap: 10px
             }
+
+            /* Keep the category cards in a clear vertical reading order. */
+            #leaderboardsSection > .board.spin { order: 1; }
+            #leaderboardsSection > .board.burst { order: 2; }
+            #leaderboardsSection > .board.over { order: 3; }
+            #leaderboardsSection > .board.extreme { order: 4; }
 
             .syncStatusPanel { margin: 10px 0 14px; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
             .syncStatusLine { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
@@ -282,6 +288,53 @@
                 display: flex;
                 align-items: center;
                 gap: 10px
+            }
+
+            @keyframes bxcnFadeUp {
+                /* Fade only: preserve each portrait's layout transform and champion scaling. */
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+            @keyframes bxcnFadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+            .board.category-revealing .topPlayerCard {
+                animation: bxcnFadeUp .48s ease both;
+            }
+            .board.category-revealing .topPlayerCard:nth-child(1) { animation-delay: .08s; }
+            .board.category-revealing .topPlayerCard:nth-child(2) { animation-delay: .22s; }
+            .board.category-revealing .topPlayerCard:nth-child(3) { animation-delay: .36s; }
+            .board.category-revealing .boardtable tbody tr {
+                animation: bxcnFadeIn .38s ease both;
+            }
+            .board.category-revealing .boardtable tbody tr:nth-child(1) { animation-delay: 0.12s; }\n            .board.category-revealing .boardtable tbody tr:nth-child(2) { animation-delay: 0.21s; }\n            .board.category-revealing .boardtable tbody tr:nth-child(3) { animation-delay: 0.30s; }\n            .board.category-revealing .boardtable tbody tr:nth-child(4) { animation-delay: 0.39s; }\n            .board.category-revealing .boardtable tbody tr:nth-child(5) { animation-delay: 0.48s; }\n            .board.category-revealing .boardtable tbody tr:nth-child(6) { animation-delay: 0.57s; }\n            .board.category-revealing .boardtable tbody tr:nth-child(7) { animation-delay: 0.66s; }\n            .board.category-revealing .boardtable tbody tr:nth-child(8) { animation-delay: 0.75s; }\n            .board.category-revealing .boardtable tbody tr:nth-child(9) { animation-delay: 0.84s; }\n            .board.category-revealing .boardtable tbody tr:nth-child(10) { animation-delay: 0.93s; }\n\n            .categoryMinimizeBtn {
+                margin-left: auto;
+                flex: 0 0 auto;
+                width: 27px;
+                height: 27px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                border: 1px solid var(--line);
+                border-radius: 6px;
+                background: rgba(0,0,0,.18);
+                color: var(--muted);
+                font-size: 18px;
+                font-weight: 700;
+                line-height: 1;
+                cursor: pointer
+            }
+            .categoryMinimizeBtn:hover {
+                color: var(--gold);
+                border-color: var(--gold)
+            }
+            .board.category-minimized .topPlayer,
+            .board.category-minimized .boardlayout {
+                display: none !important
+            }
+            .board.category-minimized .boardhead {
+                border-bottom: 0
             }
 
             .boardhead .symbol {
@@ -722,10 +775,8 @@
             }
 
             .boardlayout {
-                display: grid;
-                grid-template-columns: minmax(0,1fr) 128px;
-                align-items: stretch;
-                gap: 0
+                display: block;
+                width: 100%
             }
 
             .boardtable {
@@ -734,72 +785,156 @@
             }
 
             .topPlayer {
-                border-left: 1px solid #6b5128;
-                background: linear-gradient(150deg,#3b2813,#120c07);
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                padding: 8px 7px;
-                min-width: 0;
-                text-align: center
+                display: grid;
+                grid-template-columns: minmax(0,1fr) minmax(0,1.18fr) minmax(0,1fr);
+                align-items: end;
+                justify-items: center;
+                gap: 0;
+                min-height: 188px;
+                padding: 24px 12px 0;
+                overflow: hidden;
+                background: transparent
             }
 
-            .topPlayerPhoto {
+            .topPlayerCard {
+                position: relative;
                 width: 100%;
-                max-width: 116px;
-                height: 170px;
+                max-width: 118px;
+                height: 158px;
+                min-width: 0;
+                aspect-ratio: 3 / 4;
+                overflow: visible;
+                border: 0;
+                border-radius: 0;
+                background: transparent;
+                box-shadow: none
+            }
+
+            /* Sorted data order: #1, #2, #3. Display #3 left, #1 center, #2 right. */
+            .topPlayerCard:nth-child(1) {
+                grid-column: 2;
+                grid-row: 1;
+                transform: translateY(-5px) scale(1.16);
+                z-index: 3
+            }
+
+            .topPlayerCard:nth-child(1)::before {
+                content: "👑";
+                position: absolute;
+                z-index: 4;
+                top: -19px;
+                left: 50%;
+                transform: translateX(-50%);
+                font-size: 25px;
+                line-height: 1;
+                filter: drop-shadow(0 2px 3px rgba(0,0,0,.75))
+            }
+
+            .topPlayerCard:nth-child(2) {
+                grid-column: 3;
+                grid-row: 1;
+                transform: translate(4px,4px);
+                z-index: 1
+            }
+
+            .topPlayerCard:nth-child(3) {
+                grid-column: 1;
+                grid-row: 1;
+                transform: translate(-4px,4px);
+                z-index: 1
+            }
+
+            .topPlayerPhoto,.topPlayerFallback {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                max-width: none;
                 object-fit: cover;
                 object-position: center top;
                 border: 2px solid #c79a39;
-                border-radius: 9px;
+                border-radius: 8px;
                 background: #0b0906;
-                box-shadow: 0 0 14px #c08b2733
+                box-shadow: 0 0 12px #c08b2733
             }
 
             .topPlayerFallback {
-                width: 100%;
-                max-width: 116px;
-                height: 170px;
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                border: 2px solid #b58a38;
-                border-radius: 9px;
-                background: #201609;
                 color: #e3bd64;
                 font-weight: 900;
-                font-size: 28px
+                font-size: 24px
+            }
+
+            .topPlayerCard::after {
+                content: "";
+                position: absolute;
+                inset: 45% 0 0;
+                border-radius: 0 0 8px 8px;
+                background: linear-gradient(transparent,rgba(0,0,0,.82));
+                pointer-events: none
+            }
+
+            .topPlayerRank {
+                position: absolute;
+                z-index: 5;
+                top: 4px;
+                left: 4px;
+                min-width: 20px;
+                padding: 2px 5px;
+                border-radius: 4px;
+                background: rgba(0,0,0,.72);
+                color: #fff;
+                font-size: 10px;
+                font-weight: 900
+            }
+
+            .topPlayerInfo {
+                position: absolute;
+                z-index: 5;
+                left: 0;
+                right: 0;
+                bottom: 4px;
+                padding: 16px 3px 4px;
+                color: #fff;
+                text-align: center;
+                text-shadow: 0 1px 3px #000
             }
 
             .topPlayerName {
                 font-weight: 900;
-                font-size: 12px;
-                line-height: 1.2;
-                word-break: break-word;
-                margin-top: 6px;
-                color: #f1d18a
+                font-size: 10px;
+                line-height: 1.1;
+                overflow-wrap: anywhere;
+                color: #fff
             }
 
             .topPlayerStat {
-                color: #d8b55f;
+                color: #f1d18a;
                 font-weight: 900;
-                font-size: 21px;
-                margin-top: 3px
-            }
-
-            .topPlayerGames {
-                font-size: 9px;
-                color: #a9946c;
+                font-size: 14px;
+                line-height: 1.1;
                 margin-top: 2px
             }
 
-            .topPlayerLabel {
-                color: #9c8866;
+            .topPlayerGames,.topPlayerLabel {
                 font-size: 8px;
-                text-transform: uppercase;
-                letter-spacing: .8px;
-                margin-top: 4px
+                color: #ddd;
+                margin-top: 1px
+            }
+
+            @media(max-width:700px) {
+                .topPlayer {
+                    min-height: 166px;
+                    padding: 21px 8px 0
+                }
+                .topPlayerCard {
+                    height: 138px;
+                    max-width: 104px
+                }
+                .topPlayerName { font-size: 9px; }
+                .topPlayerStat { font-size: 12px; }
             }
 
             .board th:first-child,.board td:first-child {
@@ -2308,12 +2443,14 @@
                 </div>
                 <section class="leaderboards" id="leaderboardsSection">
                     <div class="board spin">
+                        <div class="topPlayer" id="top3Spin"></div>
                         <div class="boardhead">
                             <div class="symbol">👑</div>
                             <div>
                                 <h3>STAMINA KING</h3>
                                 <small>SPIN FINISH • TOP 10</small>
                             </div>
+                        <button type="button" class="categoryMinimizeBtn" id="minimizeSpinBtn" onclick="toggleCategoryMinimize('spin')" aria-expanded="true" title="Minimize STAMINA KING">−</button>
                         </div>
                         <div class="boardlayout">
                             <div class="boardtable">
@@ -2330,16 +2467,18 @@
                                 </table>
                                 <button class="showAllBtn" id="showAllSpin" onclick="toggleShowAll('spin')">SHOW ALL</button>
                             </div>
-                            <aside class="topPlayer" id="top3Spin"></aside>
+                            
                         </div>
                     </div>
                     <div class="board burst">
+                        <div class="topPlayer" id="top3Burst"></div>
                         <div class="boardhead">
                             <div class="symbol">💥</div>
                             <div>
                                 <h3>BURST GOD</h3>
                                 <small>BURST FINISH • TOP 10</small>
                             </div>
+                        <button type="button" class="categoryMinimizeBtn" id="minimizeBurstBtn" onclick="toggleCategoryMinimize('burst')" aria-expanded="true" title="Minimize BURST GOD">−</button>
                         </div>
                         <div class="boardlayout">
                             <div class="boardtable">
@@ -2356,16 +2495,18 @@
                                 </table>
                                 <button class="showAllBtn" id="showAllBurst" onclick="toggleShowAll('burst')">SHOW ALL</button>
                             </div>
-                            <aside class="topPlayer" id="top3Burst"></aside>
+                            
                         </div>
                     </div>
                     <div class="board over">
+                        <div class="topPlayer" id="top3Over"></div>
                         <div class="boardhead">
                             <div class="symbol">🌪️</div>
                             <div>
                                 <h3>OVERLORD</h3>
                                 <small>OVER FINISH • TOP 10</small>
                             </div>
+                        <button type="button" class="categoryMinimizeBtn" id="minimizeOverBtn" onclick="toggleCategoryMinimize('over')" aria-expanded="true" title="Minimize OVERLORD">−</button>
                         </div>
                         <div class="boardlayout">
                             <div class="boardtable">
@@ -2382,16 +2523,18 @@
                                 </table>
                                 <button class="showAllBtn" id="showAllOver" onclick="toggleShowAll('over')">SHOW ALL</button>
                             </div>
-                            <aside class="topPlayer" id="top3Over"></aside>
+                            
                         </div>
                     </div>
                     <div class="board extreme">
+                        <div class="topPlayer" id="top3Extreme"></div>
                         <div class="boardhead">
                             <div class="symbol">⚡</div>
                             <div>
                                 <h3>EXTREME LORD</h3>
                                 <small>EXTREME FINISH • TOP 10</small>
                             </div>
+                        <button type="button" class="categoryMinimizeBtn" id="minimizeExtremeBtn" onclick="toggleCategoryMinimize('extreme')" aria-expanded="true" title="Minimize EXTREME LORD">−</button>
                         </div>
                         <div class="boardlayout">
                             <div class="boardtable">
@@ -2408,7 +2551,7 @@
                                 </table>
                                 <button class="showAllBtn" id="showAllExtreme" onclick="toggleShowAll('extreme')">SHOW ALL</button>
                             </div>
-                            <aside class="topPlayer" id="top3Extreme"></aside>
+                            
                         </div>
                     </div>
                 </section>
@@ -3510,10 +3653,34 @@
                 }[key];
                 board(key, target);
             }
+            function toggleCategoryMinimize(key) {
+                const allowed = ['spin', 'burst', 'over', 'extreme'];
+                if (!allowed.includes(key)) return;
+                const boardEl = document.querySelector('#leaderboardsSection .board.' + key);
+                const button = document.getElementById('minimize' + key.charAt(0).toUpperCase() + key.slice(1) + 'Btn');
+                if (!boardEl || !button) return;
+                const minimized = boardEl.classList.toggle('category-minimized');
+                if (!minimized) {
+                    boardEl.classList.remove('category-revealing');
+                    // Restart the staggered reveal each time this category is expanded.
+                    void boardEl.offsetWidth;
+                    boardEl.classList.add('category-revealing');
+                } else {
+                    boardEl.classList.remove('category-revealing');
+                }
+                button.textContent = minimized ? '+' : '−';
+                button.setAttribute('aria-expanded', String(!minimized));
+                button.title = (minimized ? 'Expand ' : 'Minimize ') + ({
+                    spin: 'Stamina King',
+                    burst: 'Burst God',
+                    over: 'Overlord',
+                    extreme: 'Extreme Lord'
+                }[key]);
+            }
+
             function board(key, target) {
-                let sorted = [...players].sort( (a, b) => (b[key] || 0) - (a[key] || 0) || (a.games || 0) - (b.games || 0) || total(b) - total(a) || a.name.localeCompare(b.name));
+                let sorted = [...players].sort((a, b) => (b[key] || 0) - (a[key] || 0) || (a.games || 0) - (b.games || 0) || total(b) - total(a) || a.name.localeCompare(b.name));
                 let arr = expandedBoards[key] ? sorted : sorted.slice(0, 10);
-                let leader = sorted[0];
                 let podiumId = 'top3' + ({
                     spin: 'Spin',
                     burst: 'Burst',
@@ -3522,9 +3689,21 @@
                 }[key]);
                 let photoPanel = document.getElementById(podiumId);
                 if (photoPanel) {
-                    photoPanel.innerHTML = leader ? `${leader.photo ? `<img class="topPlayerPhoto" src="${leader.photo}" alt="${escapeHTML(leader.name)}">` : `<div class="topPlayerFallback">${escapeHTML((leader.name || '?').slice(0, 2).toUpperCase())}</div>`}<div class="topPlayerName">${escapeHTML(leader.name)}</div><div class="topPlayerStat">${leader[key] || 0}</div><div class="topPlayerGames">${leader.games || 0} GAMES</div><div class="topPlayerLabel">TOP PLAYER</div>` : '<div class="topPlayerFallback">—</div><div class="topPlayerLabel">TOP PLAYER</div>'
+                    const topThree = sorted.slice(0, 3);
+                    photoPanel.innerHTML = topThree.map((p, i) => `
+                        <div class="topPlayerCard" title="${escapeHTML(p.name)}">
+                            ${p.photo ? `<img class="topPlayerPhoto" src="${p.photo}" alt="${escapeHTML(p.name)}">` : `<div class="topPlayerFallback">${escapeHTML((p.name || '?').slice(0, 2).toUpperCase())}</div>`}
+                            <span class="topPlayerRank">#${i + 1}</span>
+                            <div class="topPlayerInfo">
+                                <div class="topPlayerName">${escapeHTML(p.name)}</div>
+                                <div class="topPlayerStat">${p[key] || 0}</div>
+                            </div>
+                        </div>`).join('');
+                    if (topThree.length === 0) {
+                        photoPanel.innerHTML = '<div class="topPlayerFallback">NO PLAYERS</div>';
+                    }
                 }
-                document.getElementById(target).innerHTML = arr.map( (p, i) => `<tr><td class="rank">${i + 1}</td><td>${escapeHTML(p.name)}</td><td>${p.games || 0}</td><td class="count">${p[key] || 0}</td></tr>`).join('') || '<tr><td colspan="4" class="empty">No players yet</td></tr>';
+                document.getElementById(target).innerHTML = arr.map((p, i) => `<tr><td class="rank">${i + 1}</td><td>${escapeHTML(p.name)}</td><td>${p.games || 0}</td><td class="count">${p[key] || 0}</td></tr>`).join('') || '<tr><td colspan="4" class="empty">No players yet</td></tr>';
                 let btn = document.getElementById('showAll' + key.charAt(0).toUpperCase() + key.slice(1));
                 if (btn) {
                     btn.textContent = expandedBoards[key] ? 'SHOW TOP 10' : 'SHOW ALL';
