@@ -2229,21 +2229,8 @@
                     padding: 6px
                 }
             }
-
-            /* GT Season 5 maintenance: only the public leaderboard is hidden */
-            .wrap { display:block !important; }
-            .maintenanceCard { width:min(900px,100%); text-align:center; margin:24px auto; padding:clamp(22px,5vw,56px); border:1px solid #8a642c; border-radius:18px; background:radial-gradient(ellipse at top,#3a2813,#160e07 52%,#080706); box-shadow:0 0 45px #c28a2422,inset 0 0 24px #0008; }
-            .maintenanceEyebrow { color:#d9aa42; font-weight:900; letter-spacing:clamp(2px,1vw,5px); font-size:clamp(11px,2vw,14px); }
-            .maintenanceTitle { color:#f1d18a; font-size:clamp(28px,6vw,60px); font-weight:1000; line-height:1.05; margin:14px 0; text-shadow:0 3px 18px #000; }
-            .maintenanceText { color:#e5dcc8; font-size:clamp(14px,2.2vw,20px); line-height:1.65; max-width:700px; margin:0 auto; }
-            .maintenanceCategories { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:26px auto; max-width:650px; }
-            .maintenanceCategory { padding:12px 8px; border:1px solid #725321; border-radius:10px; background:linear-gradient(135deg,#2b1d0b,#120b05); color:#e2b951; font-weight:950; letter-spacing:.8px; }
-            .maintenanceFoot { color:#a9966d; font-size:12px; margin-top:22px; }
-            #leaderboardMaintenanceMessage { display:none; }
-            body.maintenanceEnabled #leaderboardActualContent { display:none; }
-            body.maintenanceEnabled #leaderboardMaintenanceMessage { display:block; }
-            @media(max-width:520px) { .maintenanceCard { border-radius:12px; } .maintenanceCategories { gap:7px; } .maintenanceCategory { padding:10px 5px; font-size:12px; } }
-        </style>
+                    #leaderboardActualContent { display:block !important; }
+</style>
     </head>
     <body>
 
@@ -2285,12 +2272,7 @@
                     <span class="modepill" id="adminPill">🔐 ADMIN MODE</span>
                 </div>
                 <div class="adminNote">Viewer mode is read-only. Admin access enables editing and data tools.</div>
-                <div class="maintenanceAdminControl" style="margin-top:12px;padding:12px;border:1px solid #b88d3d;border-radius:10px;background:#181818;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-                    <strong>PUBLIC MAINTENANCE MODE:</strong>
-                    <span id="maintenanceStateLabel">Checking status…</span>
-                    <button id="maintenanceToggleBtn" onclick="toggleMaintenanceMode()" class="gold" disabled>Loading…</button>
-                    <small id="maintenanceControlHint">This control affects the public website when Supabase settings are configured.</small>
-                </div>
+
             </div>
             <div class="tabs">
                 <button class="tabBtn active" id="eventsTabBtn" onclick="showSiteTab('events')">📣 COMMUNITY EVENTS</button>
@@ -2319,17 +2301,7 @@
                 <div class="eventFeed" id="eventFeed"></div>
             </section>
             <div id="leaderboardView">
-                <section class="panel maintenanceCard" id="leaderboardMaintenanceMessage" aria-live="polite">
-                    <div class="maintenanceEyebrow">BEYBLADE X CAMARINES NORTE</div>
-                    <h1 class="maintenanceTitle">GRAND TOURNAMENT<br>SEASON 5</h1>
-                    <p class="maintenanceText">The BXCN Leaderboard is temporarily unavailable to the public as we prepare for the reveal of the <strong>TOP 10</strong> players in each category during <strong>GRAND TOURNAMENT SEASON 5</strong>.</p>
-                    <div class="maintenanceCategories">
-                        <div class="maintenanceCategory">STAMINA KING</div><div class="maintenanceCategory">BURST GOD</div>
-                        <div class="maintenanceCategory">OVERLORD</div><div class="maintenanceCategory">EXTREME LORD</div>
-                    </div>
-                    <p class="maintenanceText">Stay tuned for the official announcement and Top 10 reveal!</p>
-                    <div class="maintenanceFoot">PUBLIC LEADERBOARD UNDER MAINTENANCE</div>
-                </section>
+
                 <div id="leaderboardActualContent">
                 <section class="panel searchPanel" id="searchPanel">
                     <h2>🔎 Search Player & Stats</h2>
@@ -2660,9 +2632,6 @@
             const DRAFT_TABLE = 'players_draft';
             let supabaseSession = null;
             const SUPABASE_ADMIN_UID = '600ea8ec-e77f-4c49-bcb1-601a9ded7759';
-            const MAINTENANCE_TABLE = 'site_settings';
-            let maintenanceEnabled = true;
-            let maintenanceSettingsReady = false;
             let currentPhoto = '';
             const statIds = ['games', 'spin', 'burst', 'over', 'extreme'];
             let savedStatsBaseline = {
@@ -3308,57 +3277,9 @@
                 }
             }
             function applyMaintenanceVisibility() {
+                // Public leaderboard is live; retain the existing admin styling state only.
                 document.body.classList.toggle('adminUnlocked', !!isAdmin);
-                document.body.classList.toggle('maintenanceEnabled', !!maintenanceEnabled && !isAdmin);
-            }
-            function updateMaintenanceControl() {
-                const label = document.getElementById('maintenanceStateLabel');
-                const button = document.getElementById('maintenanceToggleBtn');
-                const hint = document.getElementById('maintenanceControlHint');
-                if (!label || !button) return;
-                label.textContent = maintenanceEnabled ? 'ON — public visitors see maintenance screen' : 'OFF — public visitors see the full site';
-                button.textContent = maintenanceEnabled ? 'TURN MAINTENANCE OFF' : 'TURN MAINTENANCE ON';
-                button.disabled = !isAdmin || !maintenanceSettingsReady;
-                if (hint) hint.textContent = maintenanceSettingsReady ? 'Changes are shared with all visitors through Supabase.' : 'Supabase site_settings setup is required; see setup SQL instructions.';
-            }
-            async function loadMaintenanceSetting() {
-                try {
-                    const r = await fetch(`${SUPABASE_URL}/rest/v1/${MAINTENANCE_TABLE}?id=eq.main&select=maintenance_enabled`, {
-                        headers: { apikey: SUPABASE_KEY }
-                    });
-                    if (!r.ok) throw new Error('Could not read maintenance setting (' + r.status + ').');
-                    const rows = await r.json();
-                    if (rows && rows.length) maintenanceEnabled = !!rows[0].maintenance_enabled;
-                    maintenanceSettingsReady = true;
-                } catch (err) {
-                    console.warn('Maintenance setting not available; defaulting to maintenance ON.', err);
-                    maintenanceEnabled = true;
-                    maintenanceSettingsReady = false;
-                }
-                updateMaintenanceControl();
-                applyMaintenanceVisibility();
-            }
-            async function toggleMaintenanceMode() {
-                if (!isAdmin || !supabaseSession?.access_token) { alert('Admin access required.'); return; }
-                if (!maintenanceSettingsReady) { alert('Maintenance mode settings are not set up in Supabase yet.'); return; }
-                const nextValue = !maintenanceEnabled;
-                const confirmText = nextValue ? 'Turn ON public maintenance mode?' : 'Turn OFF maintenance mode and restore the public site?';
-                if (!confirm(confirmText)) return;
-                try {
-                    const res = await fetch(`${SUPABASE_URL}/rest/v1/${MAINTENANCE_TABLE}?on_conflict=id`, {
-                        method: 'POST',
-                        headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${supabaseSession.access_token}`, 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' },
-                        body: JSON.stringify({ id: 'main', maintenance_enabled: nextValue })
-                    });
-                    if (!res.ok) throw new Error(await res.text());
-                    maintenanceEnabled = nextValue;
-                    updateMaintenanceControl();
-                    applyMaintenanceVisibility();
-                    alert('Maintenance mode is now ' + (maintenanceEnabled ? 'ON' : 'OFF') + ' for public visitors.');
-                } catch (err) {
-                    console.error('Maintenance toggle failed:', err);
-                    alert('Could not update maintenance mode. Check Supabase table and RLS policies. ' + (err.message || ''));
-                }
+                document.body.classList.remove('maintenanceEnabled');
             }
 
             async function adminLogin() {
@@ -3403,7 +3324,6 @@
                     }
                     render();
                     applyMode();
-                    updateMaintenanceControl();
                     applyMaintenanceVisibility();
                     loadDraftOnline().then(loaded => { if (loaded) alert('Saved unpublished draft loaded from Supabase. Public data remains unchanged until Sync & Publish.'); });
                     alert('Admin mode enabled. It will stay enabled in this browser tab until you log out or close the tab.');
@@ -3428,7 +3348,6 @@
                     players = JSON.parse(localStorage.getItem(STORAGE) || '[]');
                 render();
                 applyMode();
-                updateMaintenanceControl();
                 applyMaintenanceVisibility();
             }
             function applyMode() {
@@ -5331,7 +5250,6 @@
             refreshTotal();
             applyMode();
             applyMaintenanceVisibility();
-            loadMaintenanceSetting();
             showSiteTab('events');
             loadPublishedData().then(() => loadOnlineData()).then(() => { if (isAdmin) loadDraftOnline(); });
             setTimeout(autoFitSiteText, 100);
